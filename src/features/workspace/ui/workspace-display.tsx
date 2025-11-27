@@ -3,7 +3,8 @@ import { Button } from "@/shared/ui/button";
 import { Card, CardContent } from "@/shared/ui/card";
 import { BoardCard } from "@/features/dashboard/ui/boad-card";
 import { WorkspaceContext } from "../shared/context";
-import { useContext } from "react";
+import { useContext, useSyncExternalStore } from "react";
+import { searchStore } from "../shared/store";
 
 export function WorkspaceDisplay({
     setIsCreateBoardOpen,
@@ -11,9 +12,9 @@ export function WorkspaceDisplay({
     setIsCreateBoardOpen: (open: boolean) => void;
 }) {
     console.log("%cWorkspaceDisplay rendered", "color: yellow");
-
+    const searchQuery = useSyncExternalStore(searchStore.subscribe, searchStore.getSnapshot);
+    
     const {
-        searchQuery,
         viewMode,
         boards: filteredAndSortedBoards,
     } = useContext(WorkspaceContext);
